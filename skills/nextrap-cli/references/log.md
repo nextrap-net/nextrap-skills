@@ -97,6 +97,8 @@ nextrap-cli log context "$LOG_ID" --date "$LOG_DATE" \
 | 消费 | 有结果时可能扣检索次数和返回条数，空结果不据此推断其他窗口也空。 |
 <!-- slot: 参数 -->
 
+用户要查看边界前半小时且已知边界时间时，使用 `--direction before`，在返回的邻居中按实际时间保留前 30 分钟内的记录。半小时是本地筛选条件，结果仍受接口最多返回 5 条的限制。
+
 ### nextrap-cli log paths
 
 用户问“围绕这条日志访问了哪些路径：[一条日志检索结果]”时，从同一个结果取 `id` 和 `create_time`。把 `id` 赋给 `LOG_ID`，把时间的前 10 位日期赋给 `LOG_DATE`。
