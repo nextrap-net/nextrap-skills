@@ -1,6 +1,6 @@
 ---
 name: nextrap-cli
-version: 1.0.8
+version: 1.0.9
 author: Nextrap
 display_name: "Nextrap 攻击情报查询"
 display_name_en: "Nextrap Attack Intelligence"
@@ -37,6 +37,7 @@ nextrap-cli --version
 - 使用正式 Nextrap CLI：自报名称为 `nextrap-cli`、发布渠道为 `stable`、分发版本为 `public`，默认服务地址为 `https://www.nextrap.net`。Windows 文件名附 `.exe`。
 - 程序缺失、身份核验失败、版本不足或无法运行时，按 [CLI 安装指南](references/install.md) 检查可用的执行方式。如果任务已授权安装 CLI，可以在当前执行环境临时安装。核验程序身份后直接继续查询。
 - `product search` 最低需要正式 CLI `v1.0.1`。`log paths` 最低需要正式 CLI `v1.0.2`。`log products` 最低需要正式 CLI `v1.0.3`。`log path-requests`、`log product-requests` 和 `product info` 最低需要正式 CLI `v1.0.4`。需要升级时按安装指南选择临时安装或已授权的更新。
+- 使用 `product trend`、`ip labels`、`log decrypt-check` 或 `stats distribution --by url-match` 需要正式 CLI `v1.0.5` 或更新版本。
 - 参数以当前二进制的具体命令帮助为准；命令缺失或版本较旧时先确认版本。用户指定必须用 CLI 时，按该要求执行。
 - 已知命令和参数直接使用；仅在用法不确定或收到参数错误时查看相应帮助，不逐项探测整棵命令树。
 - 执行前核对用户目标与实际服务地址。使用当前环境已配置的凭证，认证失败时读 [auth.md](references/auth.md)。
@@ -56,6 +57,10 @@ nextrap-cli --version
 | “这个 IP 是哪的？” | 基础归属，读 [ip.md](references/ip.md)；不从归属地推断攻击者身份。 |
 | “这个 IP 这段时间做了什么？” | 活动 → 按需取样 → 必要时上下文，读 [IP 调查流程](references/workflow-ip-investigation.md)。 |
 | “这个产品名在目录里有哪些候选？” | 查询目录，读 [product.md](references/product.md)。 |
+| “这个产品的请求量怎么变化？” | 按产品 ID 查 [产品趋势](references/product.md#nextrap-cli-product-trend)。 |
+| “这个 IP 有哪些平台标签？” | 查 [IP 标签](references/ip.md#nextrap-cli-ip-labels)。 |
+| “当前检索里有多少扫描、爬虫或变体探测？” | 按原检索条件查 [URL 匹配分布](references/stats.md#url-匹配分布)。 |
+| “这条日志现在能解密吗？” | 按日志 ID 和日期查 [解密资格](references/log.md#nextrap-cli-log-decrypt-check)。 |
 | “这个 URL / 产品收到了什么请求？” | 从条件取样，按问题补统计与前后文，读 [URL / 产品调查流程](references/workflow-url-product-investigation.md)。 |
 | “涉及多少 IP / 国家 / 产品？” | 选一个去重维度，读 [stats.md](references/stats.md)；不是请求总数。 |
 | “主要哪些来源 / 路径 / 类型？” | 选一个分布维度；若还要具体证据，读 [分布下钻流程](references/workflow-distribution-drilldown.md)。 |
@@ -75,6 +80,7 @@ nextrap-cli --version
 | 查字段、运算符和授权名单 | `nextrap-cli log fields` |
 | 按条件取少量日志样例 | `nextrap-cli log search` |
 | 读取有权查看的已存储全文 | `nextrap-cli log show` |
+| 查公共日志的解密资格 | `nextrap-cli log decrypt-check` |
 | 尝试解密受限记录 | `nextrap-cli log decrypt` |
 | 看同一边界记录前后的请求 | `nextrap-cli log context` |
 | 查一条日志关联的路径和请求数 | `nextrap-cli log paths` |
@@ -82,10 +88,12 @@ nextrap-cli --version
 | 看选定产品的一页请求定位信息 | `nextrap-cli log product-requests` |
 | 查一条日志关联的产品和请求数 | `nextrap-cli log products` |
 | 统计不同 IP、国家或产品数 | `nextrap-cli stats unique-count` |
-| 看 IP、路径、类型或产品分布 | `nextrap-cli stats distribution` |
+| 看 IP、路径、类型、产品或 URL 匹配分布 | `nextrap-cli stats distribution` |
 | 按名称查产品目录 | `nextrap-cli product search` |
 | 按产品 ID 查基础信息 | `nextrap-cli product info` |
+| 按产品 ID 查请求量趋势 | `nextrap-cli product trend` |
 | 查 IP 归属信息 | `nextrap-cli ip info` |
+| 查 IP 的平台标签 | `nextrap-cli ip labels` |
 | 查 IP 在指定窗口的活动 | `nextrap-cli ip activity` |
 | 检查或更新当前程序 | `nextrap-cli update` |
 
